@@ -1,0 +1,20 @@
+@HostAddress = http://localhost:5257
+###
+GET {{HostAddress}}/api/games/featured
+Accept: application/json
+
+###
+GET {{HostAddress}}/api/deals/stores
+Accept: application/json
+
+###
+GET {{HostAddress}}/api/deals/search?title=bioshock
+Accept: application/json
+
+###
+GET {{HostAddress}}/api/deals/details?id=612
+Accept: application/json
+
+###
+GET {{HostAddress}}/api/deals/stores/1/logo
+Accept: application/json
