@@ -4,8 +4,8 @@ namespace GameDealAPI.Services.Steam
 {
     public interface ISteamService
     {
-        Task<List<GameCardsDto>?> GetFeaturedGamesAsync();
-        Task<GameDetailsDto?> GetGameDetailsAsync(string id);
-        Task<List<GameCardsDto>?> GetSearchedGamesAsync(string query);
+        Task<List<GameCardsDto>?> GetFeaturedGamesAsync(CancellationToken ct = default);
+        Task<GameDetailsDto?> GetGameDetailsAsync(string id, CancellationToken ct = default);
+        Task<List<GameCardsDto>?> GetSearchedGamesAsync(string query, CancellationToken ct = default);
     }
 }

@@ -18,7 +18,7 @@ namespace GameDealAPI.Services.Steam
             cache = _cache;
         }
 
-        public async Task<List<GameCardsDto>?> GetFeaturedGamesAsync()
+        public async Task<List<GameCardsDto>?> GetFeaturedGamesAsync(CancellationToken ct = default)
         {
             const string cacheKey = "steam:featured";
 
@@ -70,7 +70,7 @@ namespace GameDealAPI.Services.Steam
             });
         }
 
-        public async Task<GameDetailsDto?> GetGameDetailsAsync(string appId)
+        public async Task<GameDetailsDto?> GetGameDetailsAsync(string appId, CancellationToken ct = default)
         {
             var cacheKey = $"steam:details:{appId}";
 
@@ -128,7 +128,7 @@ namespace GameDealAPI.Services.Steam
             });
         }
 
-        public async Task<List<GameCardsDto>?> GetSearchedGamesAsync(string query)
+        public async Task<List<GameCardsDto>?> GetSearchedGamesAsync(string query, CancellationToken ct = default)
         {
             var cacheKey = $"steam:search:{query}";
 

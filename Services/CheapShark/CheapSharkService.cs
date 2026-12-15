@@ -19,7 +19,7 @@ namespace GameDealAPI.Services.CheapShark
             cache = _cache;
         }
 
-        public async Task<byte[]?> GetStoreLogoAsync(int storeId)
+        public async Task<byte[]?> GetStoreLogoAsync(int storeId, CancellationToken ct = default)
         {
             return await cache.GetOrCreateAsync($"logo:{storeId}", async entry =>
             {
@@ -49,7 +49,7 @@ namespace GameDealAPI.Services.CheapShark
             );
         }
 
-        public async Task<List<GameDealsStoresDto>?> GetGameDealStoresAsync()
+        public async Task<List<GameDealsStoresDto>?> GetGameDealStoresAsync(CancellationToken ct = default)
         {
 
             const string cacheKey = "cheapshark:stores";
@@ -91,7 +91,7 @@ namespace GameDealAPI.Services.CheapShark
             });
         }
 
-        public async Task<GameDealsDetailsDto?> GetGameDetailsAsync(string gameId)
+        public async Task<GameDealsDetailsDto?> GetGameDetailsAsync(string gameId, CancellationToken ct = default)
         {
             var cacheKey = $"cheapshark:game:{gameId}";
 
@@ -145,7 +145,7 @@ namespace GameDealAPI.Services.CheapShark
             });
         }
 
-        public async Task<List<GameDealsDto>?> SearchGameDealAsync(string title)
+        public async Task<List<GameDealsDto>?> SearchGameDealAsync(string title, CancellationToken ct = default)
         {
             var cacheKey = $"cheapshartk:search:{title.Trim().ToLowerInvariant()}";
             return await cache.GetOrCreateAsync(cacheKey, async entry =>

@@ -5,9 +5,9 @@ namespace GameDealAPI.Services.CheapShark
 {
     public interface ICheapSharkService
     {
-        Task<List<GameDealsDto>?> SearchGameDealAsync(string title);
-        Task<GameDealsDetailsDto?> GetGameDetailsAsync(string gameId);
-        Task<List<GameDealsStoresDto>?> GetGameDealStoresAsync();
-        Task<byte[]?> GetStoreLogoAsync(int storeId);
+        Task<List<GameDealsDto>?> SearchGameDealAsync(string title, CancellationToken ct = default);
+        Task<GameDealsDetailsDto?> GetGameDetailsAsync(string gameId, CancellationToken ct = default);
+        Task<List<GameDealsStoresDto>?> GetGameDealStoresAsync(CancellationToken ct = default);
+        Task<byte[]?> GetStoreLogoAsync(int storeId, CancellationToken ct = default);
     }
 }

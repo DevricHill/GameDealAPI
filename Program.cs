@@ -25,8 +25,10 @@ namespace GameDealAPI
             {
                 app.MapOpenApi();
             }
-
-            app.UseHttpsRedirection();
+            else
+            {
+                app.UseHttpsRedirection();
+            }
 
             app.UseAuthorization();
 
