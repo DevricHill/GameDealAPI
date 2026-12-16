@@ -8,6 +8,7 @@ namespace GameDealAPI.Extensions
 
         public static void AddExternalApiServices(this WebApplicationBuilder builder)
         {
+         
             builder.Services.AddHttpClient<ISteamService, SteamService>(client =>
             {
                 var baseUrl = builder.Configuration["ExternalApi:SteamStore:BaseUrl"] ??
