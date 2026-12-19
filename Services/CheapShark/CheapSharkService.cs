@@ -177,6 +177,7 @@ namespace GameDealAPI.Services.CheapShark
                 }
                 catch (Exception ex)
                 {
+                    entry.AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(1);
                     Debug.WriteLine($"CheapShark Search Error ({title}): " + ex.Message);
                     return null;
                 }
